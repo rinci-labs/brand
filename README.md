@@ -2,7 +2,8 @@
 
 The RINCI brand system, shared by rin.ci, link.rin.ci and anything else that wears the brand.
 
-- **Colours**: off-black `ink`, `paper` type, `dim` / `faint` greys, hairline `line`, and the one accent, `signal`.
+- **Colours**: off-black `ink`, `paper` type, `dim` / `faint` greys (`faint` is 5:1 on ink, readable at small sizes), hairline `line`, and the one accent, `signal`.
+- **Corners**: one soft scale for controls, cards and pills. The logo and the ASCII mark stay square.
 - **Type**: Geist, Geist Mono and Geist Pixel. The fonts ship with the package.
 - **The ASCII mark**: the RINCI icon drawn in monospace characters, moving like water, with pointer ripples.
 - **The pixel logo**: the wordmark or icon, clean at rest, resolving out of pixel blocks on load and on hover.
@@ -29,11 +30,14 @@ This adds:
 | --- | --- |
 | Colours | `ink`, `ink-2`, `paper`, `dim`, `faint`, `line`, `signal` (e.g. `bg-ink`, `text-signal`) |
 | Fonts | `font-brand`, `font-brand-mono`, `font-pixel` |
+| Corners | `rounded-brand-xs`, `-sm`, `-md`, `-lg`, `-xl`, `-2xl` (4 to 18px) and `rounded-brand-pill` |
 | Utilities | `brand` (page root), `pixel-type` (pixel labels), `brand-in` (load entrance, stagger with `--brand-delay`), `reveal` (scroll reveal), `pixel-grid` |
 
 The names sit beside a component library's theme instead of replacing its `--font-sans` or `--primary`, so a dashboard on another theme is unaffected.
 
-Without Tailwind, import `@rinci/brand/components.css` for the fonts, the `--rinci-*` colour variables and the component styles.
+Without Tailwind, import `@rinci/brand/components.css` for the fonts, the `--rinci-*` colour and `--rinci-radius-*` variables and the component styles.
+
+Keep `pixel-type` for short brand labels and buttons. For data labels, table headings and anything people scan, use Geist in sentence case: the pixel face is hard to read at small sizes.
 
 ## React
 
