@@ -1,6 +1,6 @@
 {
   "name": "@rinci/brand",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "RINCI brand system: colours, fonts, the ASCII mark and the pixel logo, for Tailwind v4, React and Astro.",
   "license": "MIT",
   "author": "Rafa Al Razzak",
@@ -64,6 +64,7 @@
     "typescript": "^5.9.3"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "provenance": true
   }
 }

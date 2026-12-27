@@ -1,28 +1,32 @@
 name: Publish
 
 # Publishes to npm when a version tag is pushed: `npm version patch && git push --follow-tags`.
+# npm trusts this workflow by its name (Trusted Publishing), so there is no token to keep.
 on:
   push:
     tags: ['v*']
 
 permissions:
   contents: read
-  id-token: write # npm provenance
+  id-token: write # signs in to npm, and says where the package was built
 
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version-file: .bun-version
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
-          node-version: 22
+          # Trusted Publishing needs Node 22.14 and npm 11.5.1 or later
+          node-version: 24
           registry-url: https://registry.npmjs.org
+          package-manager-cache: false
       - run: bun install --frozen-lockfile
-      - run: bun run build
-      - run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Tag matches package version
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: bun run typecheck
+      # prepublishOnly builds dist
+      - run: npm publish

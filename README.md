@@ -87,7 +87,13 @@ npm version patch
 git push --follow-tags
 ```
 
-It needs an `NPM_TOKEN` repository secret: an npm automation token with publish rights on the `@rinci` org.
+npm trusts the workflow by its name (Trusted Publishing), so there is no token to keep. Set up once:
+
+```sh
+npm trust github @rinci/brand --file publish.yml --repo rinci-labs/brand --allow-publish
+```
+
+A new setup expires unless a publish succeeds within 2 days.
 
 ## License
 
