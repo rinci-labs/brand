@@ -32,11 +32,23 @@
   --rinci-ink-2: #101210;
   --rinci-paper: #f4f5f3;
   --rinci-dim: #9aa09a;
-  --rinci-faint: #62675f;
-  --rinci-line: #1e211e;
+  /* 5:1 on ink, so small labels pass WCAG AA (the old #62675f was 3.4:1). */
+  --rinci-faint: #7f857d;
+  /* Light enough that a card edge is visible on ink. */
+  --rinci-line: #242824;
   /* The single accent. Muted on purpose: saturated phosphor green reads as
      terminal cosplay. */
   --rinci-signal: #6fbf95;
+
+  /* One corner scale for surfaces: controls, cards, pills. The pixel logo
+     and the ASCII mark stay square; what surrounds them is soft. */
+  --rinci-radius-xs: 4px;
+  --rinci-radius-sm: 6px;
+  --rinci-radius-md: 8px;
+  --rinci-radius-lg: 10px;
+  --rinci-radius-xl: 14px;
+  --rinci-radius-2xl: 18px;
+  --rinci-radius-pill: 999px;
 }
 
 /* ASCII field: fills its parent and fades in once the first frame is drawn. */

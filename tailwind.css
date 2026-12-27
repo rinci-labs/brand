@@ -5,7 +5,8 @@
  *   @import '@rinci/brand/tailwind.css';
  *
  * Adds the brand colours (bg-ink, text-paper, border-line, text-signal...),
- * fonts (font-brand, font-brand-mono, font-pixel) and utilities. Names sit
+ * fonts (font-brand, font-brand-mono, font-pixel), the corner scale
+ * (rounded-brand-md, rounded-brand-pill...) and utilities. Names sit
  * beside a component library's theme rather than replacing its --font-sans or
  * --primary, so a dashboard on another theme is untouched.
  */
@@ -27,6 +28,16 @@
   --color-faint: var(--rinci-faint);
   --color-line: var(--rinci-line);
   --color-signal: var(--rinci-signal);
+
+  /* rounded-brand-sm ... rounded-brand-pill. Namespaced, so a product's own
+     rounded-* scale is untouched. */
+  --radius-brand-xs: var(--rinci-radius-xs);
+  --radius-brand-sm: var(--rinci-radius-sm);
+  --radius-brand-md: var(--rinci-radius-md);
+  --radius-brand-lg: var(--rinci-radius-lg);
+  --radius-brand-xl: var(--rinci-radius-xl);
+  --radius-brand-2xl: var(--rinci-radius-2xl);
+  --radius-brand-pill: var(--rinci-radius-pill);
 }
 
 /* A page or section in the brand: ink ground, paper type, signal focus. */
